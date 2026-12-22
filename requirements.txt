@@ -1,0 +1,7 @@
+# Runtime dependencies, pinned so the app behaves the same locally, in Docker and on
+# Streamlit Community Cloud.
+streamlit==1.65.0
+pandas==2.3.3
+numpy==2.2.6
+plotly==7.2.0
+requests==2.34.2

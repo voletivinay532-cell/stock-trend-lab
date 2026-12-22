@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local data cache (the app writes this at runtime)
+.cache/
+.cache-test/
+
+# Written by scripts/generate_insights.py for the scheduled commit
+.insights-commit-msg
+
+# Streamlit secrets, if anyone adds them later
+.streamlit/secrets.toml
+
+.DS_Store
