@@ -5,7 +5,7 @@ A stock market trend dashboard that shows the indicators, then makes the trading
 ![tests](https://github.com/voletivinay532-cell/stock-trend-lab/actions/workflows/ci.yml/badge.svg)
 ![market insights](https://github.com/voletivinay532-cell/stock-trend-lab/actions/workflows/insights.yml/badge.svg)
 
-![The dashboard: metric strip, candlesticks with moving averages and Bollinger bands, volume, RSI and MACD](assets/dashboard.png)
+![The dashboard: metric strip, candlesticks with moving averages and Bollinger bands, volume, RSI and MACD](assets/dashboard%20(2).png)
 
 ## Start with the honest part
 
