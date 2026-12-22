@@ -11,6 +11,7 @@ A stock market trend dashboard that shows the indicators, then makes the trading
 
 Most indicator dashboards stop at the pretty chart. This one runs the signal as a mechanical
 strategy and reports what it would actually have earned, with transaction costs and no look-ahead.
+The result is a trade, not a win: less return, in exchange for a smaller worst fall.
 
 SMA 50/200 crossover, long or cash, 10 bps per side, daily bars, 5 years to 22 Dec 2026, on the
 data bundled in `data/sample/`. Buy-and-hold is the same asset over the same window.
@@ -27,13 +28,19 @@ data bundled in `data/sample/`. Buy-and-hold is the same asset over the same win
 | `AAPL` | 32.9% | 99.5% | -66.6 | 0.40 | 0.64 | -29.9% | -33.4% | 2 | 50% |
 | `MSFT` | 13.4% | 43.5% | -30.1 | 0.23 | 0.40 | -39.4% | -37.0% | 4 | 25% |
 
-**The rule lost.** Average return 10.6% against 24.3% for just holding, and it beat buy-and-hold on
-only 2 of 9 assets. That is the normal result for a trend filter over a mostly rising five years:
-sitting in cash during the good stretches costs more than the bad stretches cost.
+Two halves of one result, and both are true:
 
-What it did buy is a smaller worst fall: drawdown was shallower on 6 of 9 assets, and dramatically
-so where a trend really broke. TCS fell 53.4% peak to trough if you held it; the rule's worst fall
-was 14.4%. HDFC Bank: 31.7% against 12.9%. Bitcoin: 68.9% against 63.8%.
+- **On return, buy-and-hold won.** The rule averaged 10.6% against 24.3% for holding, and beat
+  holding on 2 of the 9 assets. Over a mostly rising five years, sitting in cash through the good
+  stretches costs more than it saves.
+- **On drawdown, the rule won.** Its worst peak-to-trough fall was smaller on 6 of the 9 assets, and
+  dramatically so where a trend really broke: TCS fell 53.4% if you held it against 14.4% for the
+  rule, HDFC Bank 31.7% against 12.9%, Reliance 27.2% against 20.0%, Bitcoin 68.9% against 63.8%.
+  It was worse on the three that never had a real trend to escape: NIFTY 50, SENSEX and Microsoft.
+
+That is the trade, stated plainly: about fourteen points of average return given up, in exchange
+for a smaller worst fall on six of the nine assets, by more than half on two of them (TCS and HDFC
+Bank). Whether that is worth it depends on whether you would have sat through the fall.
 
 All three rules, same data, same costs:
 
