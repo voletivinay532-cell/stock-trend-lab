@@ -1,0 +1,45 @@
+name: market insights
+
+on:
+  schedule:
+    # 03:30 UTC on weekdays = 09:00 IST, before the Indian market opens.
+    - cron: "30 3 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: insights
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Regenerate INSIGHTS.md
+        run: python scripts/generate_insights.py --period 2y
+
+      - name: Commit if the file changed
+        run: |
+          if git diff --quiet -- INSIGHTS.md; then
+            echo "INSIGHTS.md is unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add INSIGHTS.md
+          # The commit message is written by the same script that wrote the file.
+          git commit -F .insights-commit-msg
+          git push
