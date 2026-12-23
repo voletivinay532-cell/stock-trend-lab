@@ -2,6 +2,8 @@
 
 A stock market trend dashboard that shows the indicators, then makes the trading rule prove itself against buy-and-hold on the same data.
 
+**Live demo:** [stock-trend-lab.streamlit.app](https://stock-trend-lab.streamlit.app/)
+
 ![tests](https://github.com/voletivinay532-cell/stock-trend-lab/actions/workflows/ci.yml/badge.svg)
 ![market insights](https://github.com/voletivinay532-cell/stock-trend-lab/actions/workflows/insights.yml/badge.svg)
 
